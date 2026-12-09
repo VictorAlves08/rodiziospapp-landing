@@ -35,21 +35,6 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
 }
 .pular:focus { top: 1rem; }
 
-/* ---------- Botão ---------- */
-.botao {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 52px; padding: .85rem 1.75rem;
-  background: var(--marca); color: #FFFFFF;
-  font-family: var(--corpo); font-weight: 600; font-size: 1.0625rem;
-  text-decoration: none; border-radius: .75rem;
-  box-shadow: 0 10px 30px -10px rgba(229, 9, 20, .7);
-  transition: background-color .2s ease, transform .2s ease;
-  touch-action: manipulation;
-}
-.botao:hover { background: var(--marca-escura); }
-.botao:active { transform: translateY(1px); }
-.botao:focus-visible { outline: 3px solid var(--texto); outline-offset: 3px; }
-
 /* ---------- Hero ---------- */
 .hero {
   position: relative;
@@ -110,12 +95,20 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
 .hero__texto { order: 1; }
 .hero__telas { order: 2; }
 
-.selo {
-  display: inline-flex; align-items: center; gap: .6rem;
-  margin: 0 0 1.25rem;
-  font-weight: 600; font-size: 1rem; color: var(--texto-2);
+.marca {
+  display: flex; align-items: center; gap: 1rem;
+  margin: 0 0 1.5rem;
 }
-.selo img { border-radius: .5rem; }
+.marca img {
+  width: 80px; height: 80px; border-radius: 1.25rem;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.14), 0 18px 40px -12px rgba(229, 9, 20, .65);
+}
+.marca span { display: flex; flex-direction: column; line-height: 1; }
+.marca strong {
+  font-family: var(--titulo); font-weight: 700; font-size: 2.25rem;
+  text-transform: uppercase; letter-spacing: .01em;
+}
+.marca small { margin-top: .35rem; font-size: 1rem; color: var(--texto-2); }
 
 .hero h1 {
   font-size: clamp(2.4rem, 9vw, 4.25rem);
@@ -170,30 +163,76 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
   margin-right: .4rem; vertical-align: .05em;
 }
 
-.cta { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.25rem; }
+.cta {
+  margin-top: 1.75rem;
+  display: flex; flex-direction: column; align-items: center; gap: .35rem;
+  max-width: 30rem;
+  padding: .5rem 1rem 1rem;
+  background: rgba(15, 23, 42, .6);
+  border: 1px solid var(--borda);
+  border-radius: 1rem;
+  text-align: center;
+}
+.selo-play {
+  display: inline-block; line-height: 0; border-radius: .75rem;
+  transition: transform .2s ease;
+}
+.selo-play img { width: 240px; height: auto; }
+.selo-play:hover { transform: translateY(-2px); }
+.selo-play:focus-visible { outline: 3px solid var(--texto); outline-offset: 2px; }
 .nota { margin: 0; font-size: 1rem; color: var(--texto-2); }
+.estrelas { color: var(--ambar); letter-spacing: .1em; }
 
-/* Telas do app */
+/* Telas do app: detalhes na frente, mapa atrás */
 .hero__telas {
   position: relative;
-  aspect-ratio: 1 / .98;
+  aspect-ratio: 1 / 1.08;
   max-width: 520px; width: 100%;
   margin: 0 auto;
 }
 .tela {
   position: absolute; margin: 0;
-  width: 46%;
   aspect-ratio: 540 / 1088;
   padding: 2.2%;
   background: #111;
   border: 1px solid #2a2a2a;
   border-radius: 9% / 4.5%;
-  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .8), 0 0 0 1px rgba(255, 255, 255, .04) inset;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .85), 0 0 0 1px rgba(255, 255, 255, .04) inset;
 }
 .tela img { width: 100%; height: 100%; object-fit: cover; border-radius: 7.5% / 3.7%; }
-.tela--frente { left: 27%; top: 0; z-index: 3; }
-.tela--tras-esq { left: 0; top: 9%; z-index: 2; width: 40%; transform: rotate(-6deg); }
-.tela--tras-dir { right: 0; top: 9%; z-index: 1; width: 40%; transform: rotate(6deg); }
+.tela--frente { left: 0; top: 0; width: 49%; z-index: 2; }
+.tela--tras { right: 0; top: 8%; width: 47%; z-index: 1; }
+
+/* Realce no botão "Sincronizar com o Google Agenda" da tela */
+.realce {
+  position: absolute;
+  left: 3.6%; right: 3.6%; top: 14.6%; height: 7%;
+  border: 3px solid var(--ambar);
+  border-radius: .6rem;
+  box-shadow: 0 0 0 6px rgba(245, 183, 0, .22), 0 0 30px rgba(245, 183, 0, .45);
+}
+.etiqueta {
+  position: absolute; z-index: 3;
+  max-width: 15rem;
+  padding: .55rem .8rem;
+  font-size: 1rem; font-weight: 600; line-height: 1.3;
+  border-radius: .6rem;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, .8);
+}
+.etiqueta--agenda {
+  top: 12.5%; left: 97%;
+  width: max-content; max-width: 13.5rem;
+  background: var(--ambar); color: #0B0B0B;
+}
+.etiqueta--agenda::before {
+  content: ""; position: absolute; left: -.4rem; top: 1rem;
+  width: .9rem; height: .9rem; background: var(--ambar); transform: rotate(45deg);
+}
+.etiqueta--mapa {
+  bottom: 7%; left: 50%; transform: translateX(-50%); width: max-content;
+  background: rgba(11, 11, 11, .88); color: #FFFFFF;
+  border: 1px solid rgba(229, 9, 20, .7);
+}
 
 /* ---------- Seções abaixo da dobra ---------- */
 .bloco, .final { max-width: 1200px; margin: 0 auto; padding: 3.5rem 1.25rem 0; }
@@ -232,6 +271,20 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
 .faq summary:focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
 .faq details p { margin: 0 0 1.1rem; color: var(--texto-2); }
 
+.agenda { display: flex; flex-direction: column; gap: 2rem; align-items: center; }
+.tela--solo { position: relative; width: min(70vw, 300px); }
+.agenda__texto { max-width: 38rem; }
+.agenda__texto p { color: var(--texto-2); }
+.agenda__texto strong { color: #FFFFFF; }
+.sobretitulo {
+  margin: 0 0 .5rem; font-family: var(--titulo); font-weight: 600; font-size: 1.125rem;
+  text-transform: uppercase; letter-spacing: .12em; color: var(--ambar) !important;
+}
+.lista { list-style: none; padding: 0; margin: 1rem 0; }
+.lista li { padding: .6rem 0 .6rem 1.4rem; position: relative; border-top: 1px solid var(--borda); color: var(--texto-2); }
+.lista li::before { content: ""; position: absolute; left: 0; top: 1.15rem; width: .6rem; height: .6rem; border-radius: 50%; background: var(--marca); }
+.lista b { color: #FFFFFF; }
+.final__icone { border-radius: 1.25rem; box-shadow: 0 18px 40px -12px rgba(229, 9, 20, .65); }
 .final { padding-bottom: 3.5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
 
 .rodape {
@@ -242,6 +295,11 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
 .rodape p { margin: .35rem auto; max-width: 48rem; }
 .rodape b { color: #FFFFFF; }
 .rodape .aviso { margin-top: 1rem; }
+
+@media (max-width: 999px) {
+  .etiqueta--agenda { max-width: 9.5rem; padding: .45rem .6rem; }
+  .etiqueta--mapa { max-width: 88%; text-align: center; padding: .4rem .5rem; }
+}
 
 /* ---------- Tablet ---------- */
 @media (min-width: 700px) {
@@ -260,22 +318,24 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
   .hero__grade {
     flex-direction: row; align-items: center; gap: 4rem; width: 100%;
   }
-  .hero__telas { order: 1; flex: 0 0 46%; height: min(82vh, 640px); aspect-ratio: auto; max-width: none; }
+  .hero__telas { order: 1; flex: 0 0 min(46%, calc(86svh / 1.08)); max-width: 600px; margin: 0; }
   .hero__texto { order: 2; flex: 1; }
-  .tela { width: auto; height: 92%; }
-  .tela--frente { left: 50%; top: 0; transform: translateX(-50%); }
-  .tela--tras-esq { left: 2%; top: 8%; height: 80%; }
-  .tela--tras-dir { left: auto; right: 2%; top: 8%; height: 80%; }
   .hero h1 { font-size: clamp(3rem, 4.6vw, 4.5rem); max-width: 17ch; }
   .servicos { grid-template-columns: repeat(4, 1fr); }
+  .agenda { flex-direction: row; gap: 4rem; justify-content: center; }
   .bloco, .final { padding-left: 2.5rem; padding-right: 2.5rem; }
 }
 @media (min-width: 1000px) and (max-height: 760px) {
-  .hero h1 { font-size: clamp(2.6rem, 3.8vw, 3.5rem); }
+  .hero h1 { font-size: clamp(2.4rem, 3.5vw, 3.2rem); }
+  .cta { margin-top: 1rem; padding: .25rem 1rem .75rem; }
+  .selo-play img { width: 200px; }
+  .faixa__hoje { margin-top: .5rem; }
   .sub { font-size: 1rem; }
   .faixa { margin-top: 1.1rem; }
   .cta { margin-top: 1.25rem; }
-  .selo { margin-bottom: .75rem; }
+  .marca { margin-bottom: .9rem; }
+  .marca img { width: 64px; height: 64px; }
+  .marca strong { font-size: 2rem; }
 }
 
 /* ---------- Entrada (só com JS) ---------- */
@@ -299,5 +359,5 @@ h1, h2, h3 { font-family: var(--titulo); font-weight: 700; line-height: 1.05; ma
 @media (prefers-reduced-motion: reduce) {
   .ceu i { animation: none; }
   .js .anima, .js .hero__telas { opacity: 1; transform: none; transition: none; }
-  .botao, .faixa li, .faq summary::after { transition: none; }
+  .selo-play, .faixa li, .faq summary::after { transition: none; }
 }

@@ -10,12 +10,20 @@ Landing page oficial do app **Rodízio SP**, publicado na Google Play Store
 ├── index.html   # Página única (hero com screenshots, serviços, FAQ)
 ├── style.css    # Estilos (mobile first, aurora só em CSS)
 ├── script.js    # Destaca o dia do rodízio e anima a entrada
-├── img/         # Screenshots do app, ícones e imagem Open Graph
+├── img/         # Screenshots do app, ícones, selo do Google Play e imagem Open Graph
+├── scripts/atualizar_play.py           # Lê nota e avaliações na Play Store
+└── .github/workflows/atualizar-play.yml  # Roda o script todo dia e faz commit se mudar
 ├── CNAME        # Domínio próprio para o GitHub Pages
 └── README.md
 ```
 
 Abre direto no navegador: basta clicar no `index.html`, sem build.
+
+## Nota do Google Play
+
+A nota e o número de avaliações ficam escritos no `index.html` (entre `<!--play-nota-->` e no JSON-LD).
+O workflow **Atualizar nota do Google Play** roda todo dia às 6h (Brasília) e também pode ser disparado
+manualmente na aba *Actions*.
 
 ## Publicação
 
