@@ -7,9 +7,9 @@ Landing page oficial do app **Rodízio SP**, publicado na Google Play Store
 
 ```
 .
-├── index.html   # Página única (hero com screenshots, serviços, FAQ)
+├── index.html   # Tela única, sem rolagem: marca, título, selo do Google Play e 3 telas do app
 ├── style.css    # Estilos (mobile first, aurora só em CSS)
-├── script.js    # Destaca o dia do rodízio e anima a entrada
+├── script.js    # Animação de entrada (o conteúdo aparece mesmo sem JS)
 ├── img/         # Screenshots do app, ícones, selo do Google Play e imagem Open Graph
 ├── scripts/atualizar_play.py           # Lê nota e avaliações na Play Store
 └── .github/workflows/atualizar-play.yml  # Roda o script todo dia e faz commit se mudar
