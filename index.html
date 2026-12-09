@@ -58,15 +58,18 @@
 
     <div class="hero__grade">
       <div class="hero__telas" aria-label="Telas do aplicativo Rodízio SP">
-        <figure class="tela tela--tras">
+        <figure class="tela tela--esq">
           <img src="img/tela-mapa.webp" width="540" height="1088" alt="Mapa de São Paulo com o limite do centro expandido destacado em vermelho" fetchpriority="high">
-          <figcaption class="etiqueta etiqueta--mapa">Centro expandido no mapa</figcaption>
+        </figure>
+        <figure class="tela tela--dir">
+          <img src="img/tela-agenda.webp" width="540" height="1088" alt="Tela Sincronizar Agenda com eventos de manhã e de tarde e aviso uma hora antes" loading="lazy">
         </figure>
         <figure class="tela tela--frente">
           <img src="img/tela-detalhes.webp" width="540" height="1088" alt="Tela do veículo com o botão Sincronizar com o Google Agenda, a contagem até o próximo rodízio e o calendário da semana" fetchpriority="high">
           <span class="realce" aria-hidden="true"></span>
           <figcaption class="etiqueta etiqueta--agenda">Um toque e o rodízio vai para a sua Google Agenda</figcaption>
         </figure>
+        <p class="etiqueta etiqueta--mapa">Centro expandido no mapa</p>
       </div>
 
       <div class="hero__texto">
@@ -114,7 +117,7 @@
         </li>
         <li>
           <h3>Multas e regras</h3>
-          <p>Lembretes no celular antes das 7h e das 17h, mais horários, feriados e regras das motos explicados em linguagem simples.</p>
+          <p>Lembretes no celular antes das 7h e das 17h, mais horários, feriados e suspensões explicados em linguagem simples.</p>
         </li>
       </ul>
     </section>
@@ -136,16 +139,6 @@
       </div>
     </section>
 
-    <section class="bloco" aria-labelledby="t-fatos">
-      <h2 id="t-fatos">Feito para ser simples e privado</h2>
-      <ul class="fatos">
-        <li><b>Funciona offline</b> O status do rodízio é calculado no próprio celular, sem depender de sinal.</li>
-        <li><b>Sem conta nem login</b> Placas e veículos ficam salvos só no seu aparelho.</li>
-        <li><b>GPS só com o app aberto</b> A localização não fica ligada em segundo plano.</li>
-        <li><b>Carro e moto</b> Cadastre os veículos da família e veja todos na mesma tela.</li>
-      </ul>
-    </section>
-
     <section class="bloco" aria-labelledby="t-faq">
       <h2 id="t-faq">Perguntas frequentes</h2>
       <div class="faq">
@@ -162,8 +155,8 @@
           <p>Abra o veículo no app, toque em Sincronizar com o Google Agenda, escolha o formato dos eventos e o período e confirme. Os eventos são criados direto na agenda do seu celular.</p>
         </details>
         <details>
-          <summary>Moto entra no rodízio?</summary>
-          <p>Não. Motos não estão sujeitas ao rodízio municipal. O app mostra a moto sempre como livre e lembra as restrições nas pistas centrais de algumas vias expressas.</p>
+          <summary>O rodízio vale fora do centro expandido?</summary>
+          <p>Não. A restrição vale só dentro do centro expandido. No app, busque um endereço ou use sua localização para ver no mapa se ele fica dentro ou fora da área.</p>
         </details>
         <details>
           <summary>Tem rodízio em feriado?</summary>
