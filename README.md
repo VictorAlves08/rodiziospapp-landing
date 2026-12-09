@@ -7,10 +7,15 @@ Landing page oficial do app **Rodízio SP**, publicado na Google Play Store
 
 ```
 .
-├── index.html   # Página principal (esqueleto)
+├── index.html   # Página única (hero com screenshots, serviços, FAQ)
+├── style.css    # Estilos (mobile first, aurora só em CSS)
+├── script.js    # Destaca o dia do rodízio e anima a entrada
+├── img/         # Screenshots do app, ícones e imagem Open Graph
 ├── CNAME        # Domínio próprio para o GitHub Pages
 └── README.md
 ```
+
+Abre direto no navegador: basta clicar no `index.html`, sem build.
 
 ## Publicação
 

@@ -3,19 +3,167 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rodízio SP — Evite multas do rodízio em São Paulo</title>
-  <meta name="description" content="App gratuito para saber se seu carro está no rodízio de São Paulo agora. Offline e sem coleta de dados.">
-  <style>
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0B0B0B; color: #FFFFFF; font-family: system-ui, sans-serif; text-align: center; }
-    h1 { margin: 0 0 .5rem; } h1 span { color: #E50914; }
-    a { color: #FFFFFF; }
-  </style>
+  <script>(function(h){h.classList.add('js');setTimeout(function(){h.classList.add('pronto');},1500);})(document.documentElement);</script>
+
+  <title>Rodízio de Carros em São Paulo | Rodízio SP App</title>
+  <meta name="description" content="Saiba se seu carro pode rodar hoje em São Paulo: final da placa, horários, centro expandido no mapa e avisos antes do rodízio. App para Android.">
+  <link rel="canonical" href="https://rodiziospapp.com.br/">
+  <meta name="theme-color" content="#0B0B0B">
+  <link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+  <link rel="apple-touch-icon" href="img/icone-192.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Rodízio SP App">
+  <meta property="og:title" content="Rodízio de Carros em São Paulo | Rodízio SP App">
+  <meta property="og:description" content="Final da placa, horários, centro expandido no mapa e avisos antes do rodízio, direto no seu Android.">
+  <meta property="og:url" content="https://rodiziospapp.com.br/">
+  <meta property="og:image" content="https://rodiziospapp.com.br/img/og-rodizio-sp.jpg">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="500">
+  <meta property="og:image:alt" content="Rodízio SP App: telas do aplicativo com o status do rodízio">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Rodízio SP",
+    "alternateName": "Rodízio SP App",
+    "operatingSystem": "Android",
+    "applicationCategory": "TravelApplication",
+    "inLanguage": "pt-BR",
+    "url": "https://rodiziospapp.com.br/",
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.victoroliveiraapps.rodiziosp",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.victoroliveiraapps.rodiziosp",
+    "image": "https://rodiziospapp.com.br/img/og-rodizio-sp.jpg",
+    "description": "Aplicativo sobre o rodízio municipal de veículos de São Paulo: dia do rodízio pelo final da placa, horários, centro expandido no mapa e avisos antes da restrição.",
+    "areaServed": { "@type": "City", "name": "São Paulo" }
+  }
+  </script>
 </head>
 <body>
-  <main>
-    <h1>Rodízio <span>SP</span></h1>
-    <p>Em breve.</p>
-    <p><a href="https://play.google.com/store/apps/details?id=com.victoroliveiraapps.rodiziosp">Baixe na Google Play</a></p>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="hero" id="topo">
+    <div class="ceu" aria-hidden="true"><i></i><i></i><i></i></div>
+
+    <div class="hero__grade">
+      <div class="hero__telas" aria-label="Telas do aplicativo Rodízio SP">
+        <figure class="tela tela--tras-esq">
+          <img src="img/tela-home.webp" width="540" height="1088" alt="Tela inicial do app com os veículos cadastrados e o status Livre" fetchpriority="high">
+        </figure>
+        <figure class="tela tela--frente">
+          <img src="img/tela-detalhes.webp" width="540" height="1088" alt="Tela do veículo com a contagem até o próximo rodízio e o calendário da semana" fetchpriority="high">
+        </figure>
+        <figure class="tela tela--tras-dir">
+          <img src="img/tela-mapa.webp" width="540" height="1088" alt="Mapa de São Paulo com o limite do centro expandido destacado em vermelho" loading="lazy">
+        </figure>
+      </div>
+
+      <div class="hero__texto">
+        <p class="selo"><img src="img/icone-192.png" width="32" height="32" alt=""> Rodízio SP App</p>
+        <h1 class="anima">Rodízio de carros em <span>São Paulo</span>: saiba se você pode rodar hoje</h1>
+        <p class="sub anima">Um aplicativo só para o rodízio paulistano: final da placa, horários, centro expandido no mapa e aviso antes da restrição começar. Funciona sem internet e nada sai do seu celular.</p>
+
+        <ol class="faixa anima" aria-label="Final da placa em cada dia da semana">
+          <li data-dia="1"><b>Seg</b><span>1</span><span>2</span></li>
+          <li data-dia="2"><b>Ter</b><span>3</span><span>4</span></li>
+          <li data-dia="3"><b>Qua</b><span>5</span><span>6</span></li>
+          <li data-dia="4"><b>Qui</b><span>7</span><span>8</span></li>
+          <li data-dia="5"><b>Sex</b><span>9</span><span>0</span></li>
+        </ol>
+        <p class="faixa__hoje anima" id="hoje">Das 7h às 10h e das 17h às 20h, de segunda a sexta.</p>
+
+        <div class="cta anima">
+          <a class="botao" href="https://play.google.com/store/apps/details?id=com.victoroliveiraapps.rodiziosp" rel="noopener">Baixar na Google Play</a>
+          <p class="nota">[FALTA: nota e número de avaliações no Google Play]</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="bloco" aria-labelledby="t-servicos">
+      <h2 id="t-servicos">O que o app resolve</h2>
+      <ul class="servicos">
+        <li>
+          <h3>Dia do rodízio</h3>
+          <p>Cada carro cadastrado aparece como livre, em dia de rodízio ou em restrição agora, com contagem até o próximo bloqueio.</p>
+        </li>
+        <li>
+          <h3>Centro expandido</h3>
+          <p>O mapa mostra o limite da área do rodízio e diz se a sua posição ou o endereço buscado fica dentro dela.</p>
+        </li>
+        <li>
+          <h3>Multas</h3>
+          <p>Notificações e eventos na sua agenda chegam antes das 7h e das 17h do dia do seu final, para você não esquecer.</p>
+        </li>
+        <li>
+          <h3>Regras</h3>
+          <p>Horários, finais de placa, feriados sem rodízio e a situação das motos explicados dentro do app.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-fatos">
+      <h2 id="t-fatos">Como ele funciona</h2>
+      <ul class="fatos">
+        <li><b>Sem internet</b> O status do rodízio é calculado no próprio aparelho.</li>
+        <li><b>Sem cadastro</b> Placas e veículos ficam salvos só no seu celular.</li>
+        <li><b>GPS só com o app aberto</b> A localização não roda em segundo plano.</li>
+        <li><b>Vários veículos</b> Carros e motos da família na mesma tela.</li>
+      </ul>
+    </section>
+
+    <section class="bloco" aria-labelledby="t-faq">
+      <h2 id="t-faq">Perguntas frequentes</h2>
+      <div class="faq">
+        <details>
+          <summary>Quais são os horários do rodízio em São Paulo?</summary>
+          <p>De segunda a sexta, das 7h às 10h e das 17h às 20h. Sábados e domingos são livres para carros.</p>
+        </details>
+        <details>
+          <summary>Qual final de placa fica no rodízio em cada dia?</summary>
+          <p>Segunda: 1 e 2. Terça: 3 e 4. Quarta: 5 e 6. Quinta: 7 e 8. Sexta: 9 e 0.</p>
+        </details>
+        <details>
+          <summary>Moto entra no rodízio?</summary>
+          <p>Não. Motos não estão sujeitas ao rodízio municipal. O app mostra a moto sempre como livre e lembra as restrições de circulação nas pistas centrais de algumas vias expressas.</p>
+        </details>
+        <details>
+          <summary>O que é o centro expandido?</summary>
+          <p>É a área da cidade onde o rodízio vale. No mapa do app você vê o limite e confere se um endereço fica dentro ou fora dele.</p>
+        </details>
+        <details>
+          <summary>Tem rodízio em feriado?</summary>
+          <p>Não. Em feriados e em dias de suspensão anunciados, o rodízio não vale. O app já leva esse calendário em conta.</p>
+        </details>
+        <details>
+          <summary>O app envia minha placa ou localização para algum servidor?</summary>
+          <p>Não. Veículos, placas e localização ficam no seu celular. Detalhes na <a href="https://victoralves08.github.io/privacy-policy.html" rel="noopener">política de privacidade</a>.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="final" aria-labelledby="t-final">
+      <h2 id="t-final">Confira o rodízio antes de sair de casa</h2>
+      <a class="botao" href="https://play.google.com/store/apps/details?id=com.victoroliveiraapps.rodiziosp" rel="noopener">Baixar na Google Play</a>
+    </section>
   </main>
+
+  <footer class="rodape">
+    <p><b>Rodízio SP App</b> · Aplicativo para Android · São Paulo, SP</p>
+    <p>[FALTA: nome do desenvolvedor ou empresa] · [FALTA: e-mail de contato]</p>
+    <p><a href="https://victoralves08.github.io/privacy-policy.html" rel="noopener">Política de privacidade</a></p>
+    <p class="aviso">Aplicativo independente, sem vínculo com a Prefeitura de São Paulo ou com a CET. Confira sempre a sinalização e os comunicados oficiais.</p>
+  </footer>
+
+  <script src="script.js" defer></script>
 </body>
 </html>
