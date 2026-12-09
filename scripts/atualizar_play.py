@@ -36,7 +36,7 @@ def atualizar_nota() -> None:
 
     nota_txt = f"{nota:.1f}"
     avaliacoes = "avaliação" if total == 1 else "avaliações"
-    visivel = f"{nota_txt.replace('.', ',')} no Google Play · {total} {avaliacoes}"
+    visivel = f"{nota_txt.replace('.', ',')} · {total} {avaliacoes}"
 
     html = INDEX.read_text(encoding="utf-8")
     novo = re.sub(r"<!--play-nota-->.*?<!--/play-nota-->",
